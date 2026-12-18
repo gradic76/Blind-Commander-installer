@@ -136,3 +136,14 @@ english.DescShowHiddenSystem=Hidden and system files are not shown
 croatian.DescShowHiddenSystem=Skrivene i sistemske datoteke se ne prikazuju
 serbian.DescShowHiddenSystem=Skrivene i sistemske datoteke se ne prikazuju
 serbiancyr.DescShowHiddenSystem=Сакривене и системске датотеке се не приказују
+
+
+english.PostTitle=What still needs to be done
+croatian.PostTitle=Što još treba učiniti
+serbian.PostTitle=Šta još treba uraditi
+serbiancyr.PostTitle=Шта још треба урадити
+
+english.PostSub=Please read this before you finish.
+croatian.PostSub=Pročitajte ovo prije nego završite.
+serbian.PostSub=Pročitajte ovo pre nego što završite.
+serbiancyr.PostSub=Прочитајте ово пре него што завршите.

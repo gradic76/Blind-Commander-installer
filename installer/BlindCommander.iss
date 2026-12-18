@@ -214,6 +214,7 @@ var
   TcChangesPage: TOutputMsgMemoWizardPage;
   TcIni: String;
   TcRows: TStringList;
+  PostPage: TOutputMsgMemoWizardPage;
 
 function ExpandEnvironmentStrings(Src: String; Dst: String; Size: DWORD): DWORD;
   external 'ExpandEnvironmentStringsW@kernel32.dll stdcall';
@@ -551,6 +552,24 @@ begin
   TcPage.Add(CustomMessage('TcLocPrompt'), CustomMessage('TcLocFilter'), '.ini');
   TcPage.Values[0] := TcIni;
   TcChangesPage := CreateOutputMsgMemoPage(TcPage.ID, CustomMessage('TaskTc'), CustomMessage('TcChgSub'), '', '');
+
+  // After the install, before the Finished page
+  PostPage := CreateOutputMsgMemoPage(wpInstalling, CustomMessage('PostTitle'), CustomMessage('PostSub'), '', '');
+end;
+
+// What the user still has to do after the install: a page of its own after the install,
+// because the text on the Finished page can be cut off and is not read as a page.
+function PostText: String;
+begin
+  Result := '';
+  if JawsSelected then
+    Result := CustomMessage('FinishJaws');
+  if WizardIsTaskSelected('nvda') and NvdaFound then
+  begin
+    if Result <> '' then
+      Result := Result + #13#10#13#10;
+    Result := Result + CustomMessage('FinishNvda');
+  end;
 end;
 
 function ShouldSkipPage(PageID: Integer): Boolean;
@@ -563,6 +582,8 @@ begin
     Result := not TcSelected or (LocateTcIni <> '');
   if PageID = TcChangesPage.ID then
     Result := not TcSelected;
+  if PageID = PostPage.ID then
+    Result := PostText = '';
 end;
 
 function NextButtonClick(CurPageID: Integer): Boolean;
@@ -626,13 +647,8 @@ begin
     FillInfoPage;
   if CurPageID = TcChangesPage.ID then
     FillTcChanges;
-  if CurPageID = wpFinished then
-  begin
-    if JawsSelected then
-      WizardForm.FinishedLabel.Caption := WizardForm.FinishedLabel.Caption + #13#10#13#10 + CustomMessage('FinishJaws');
-    if WizardIsTaskSelected('nvda') then
-      WizardForm.FinishedLabel.Caption := WizardForm.FinishedLabel.Caption + #13#10#13#10 + CustomMessage('FinishNvda');
-  end;
+  if CurPageID = PostPage.ID then
+    PostPage.RichEditViewer.Lines.Text := PostText;
 end;
 
 // ---- Installing the JAWS scripts ----------------------------------------------------
