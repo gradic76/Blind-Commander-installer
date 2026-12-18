@@ -143,10 +143,10 @@ croatian.InfoItem=JAWS %1, mapa jezika %2
 serbian.InfoItem=JAWS %1, fascikla jezika %2
 serbiancyr.InfoItem=JAWS %1, фасцикла језика %2
 
-english.InfoBackup=Before anything is copied, every existing TOTALCMD64.* file in these folders is saved beside the original as NAME.extension.date.bak, for example TOTALCMD64.jss.20261218.bak. Your own settings in TOTALCMD64.jcf are kept: only our lines are set there. Afterwards JAWS must be restarted, because of the key map (.jkm).
-croatian.InfoBackup=Prije kopiranja svaka postojeća datoteka TOTALCMD64.* u tim mapama sprema se uz izvornik kao IME.nastavak.datum.bak, na primjer TOTALCMD64.jss.20261218.bak. Vaše postavke u TOTALCMD64.jcf ostaju: tamo se upisuju samo naši retci. Poslije treba ponovno pokrenuti JAWS zbog mape tipki (.jkm).
-serbian.InfoBackup=Pre kopiranja svaka postojeća datoteka TOTALCMD64.* u tim fasciklama čuva se uz original kao IME.nastavak.datum.bak, na primer TOTALCMD64.jss.20261218.bak. Vaša podešavanja u TOTALCMD64.jcf ostaju: tamo se upisuju samo naši redovi. Posle treba ponovo pokrenuti JAWS zbog mape tastera (.jkm).
-serbiancyr.InfoBackup=Пре копирања свака постојећа датотека TOTALCMD64.* у тим фасциклама чува се уз оригинал као ИМЕ.наставак.датум.bak, на пример TOTALCMD64.jss.20261218.bak. Ваша подешавања у TOTALCMD64.jcf остају: тамо се уписују само наши редови. После треба поново покренути JAWS због мапе тастера (.jkm).
+english.InfoBackup=Before anything is copied, every existing TOTALCMD64.* file in these folders that differs from ours is saved in a BC_backup folder inside each of them, as NAME.extension.date.bak, for example TOTALCMD64.jss.20261218.bak. Your own settings in TOTALCMD64.jcf are kept: only our lines are set there. The scripts are compiled by the installer, and JAWS needs no restart.
+croatian.InfoBackup=Prije kopiranja svaka postojeća datoteka TOTALCMD64.* u tim mapama koja se razlikuje od naše sprema se u mapu BC_backup unutar svake od njih, kao IME.nastavak.datum.bak, na primjer TOTALCMD64.jss.20261218.bak. Vaše postavke u TOTALCMD64.jcf ostaju: tamo se upisuju samo naši retci. Skripte prevodi installer, a JAWS se ne treba ponovno pokretati.
+serbian.InfoBackup=Pre kopiranja svaka postojeća datoteka TOTALCMD64.* u tim fasciklama koja se razlikuje od naše čuva se u fascikli BC_backup unutar svake od njih, kao IME.nastavak.datum.bak, na primer TOTALCMD64.jss.20261218.bak. Vaša podešavanja u TOTALCMD64.jcf ostaju: tamo se upisuju samo naši redovi. Skripte prevodi instalacija, a JAWS ne treba ponovo pokretati.
+serbiancyr.InfoBackup=Пре копирања свака постојећа датотека TOTALCMD64.* у тим фасциклама која се разликује од наше чува се у фасцикли BC_backup унутар сваке од њих, као ИМЕ.наставак.датум.bak, на пример TOTALCMD64.jss.20261218.bak. Ваша подешавања у TOTALCMD64.jcf остају: тамо се уписују само наши редови. Скрипте преводи инсталација, а JAWS не треба поново покретати.
 
 english.CompileFail=The scripts were copied to the JAWS %1 folder %2, but compiling them failed. JAWS will compile them itself when Total Commander is first used, or you can run the installer again.
 croatian.CompileFail=Skripte su kopirane u mapu %2 za JAWS %1, ali prevođenje nije uspjelo. JAWS će ih sam prevesti pri prvom korištenju Total Commandera, ili ponovno pokrenite installer.
@@ -623,15 +623,27 @@ end;
 // ---- Installing the JAWS scripts ----------------------------------------------------
 
 // Saves every existing TOTALCMD64.* file as NAME.date.bak; a backup already made today is kept.
+// Backups go into the BC_backup folder, and only for a file that differs from the one we
+// install (a file identical to ours is not worth keeping). TOTALCMD64.jcf is never shipped,
+// so it is always saved.
 procedure BackupPattern(const Dir, Pattern, Stamp: String);
 var
   FR: TFindRec;
+  Ours, Backup: String;
 begin
+  Backup := Dir + '\BC_backup';
   if FindFirst(Dir + '\' + Pattern, FR) then
   try
     repeat
       if ((FR.Attributes and FILE_ATTRIBUTE_DIRECTORY) = 0) and (CompareText(ExtractFileExt(FR.Name), '.bak') <> 0) then
-        CopyFile(Dir + '\' + FR.Name, Dir + '\' + FR.Name + '.' + Stamp + '.bak', True);
+      begin
+        Ours := ExpandConstant('{app}\jaws\') + FR.Name;
+        if not (FileExists(Ours) and (GetSHA256OfFile(Dir + '\' + FR.Name) = GetSHA256OfFile(Ours))) then
+        begin
+          ForceDirectories(Backup);
+          CopyFile(Dir + '\' + FR.Name, Backup + '\' + FR.Name + '.' + Stamp + '.bak', True);
+        end;
+      end;
     until not FindNext(FR);
   finally
     FindClose(FR);
