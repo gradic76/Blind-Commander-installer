@@ -167,6 +167,8 @@ Type: filesandordirs; Name: "{app}\nvda"
 Source: "{#SourceDir}\jaws\*"; DestDir: "{app}\jaws"; Excludes: "TOTALCMD64.jcf"; \
     Tasks: jaws; Flags: ignoreversion
 Source: "{#SourceDir}\nvda\*"; DestDir: "{app}\nvda"; Tasks: nvda; Flags: ignoreversion
+; The updater is always installed: it keeps the whole package current.
+Source: "{#SourceDir}\updater\*"; DestDir: "{app}\updater"; Flags: ignoreversion
 
 [UninstallDelete]
 Type: files; Name: "{app}\instalirano.txt"
@@ -525,13 +527,39 @@ begin
   end;
 end;
 
+// ---- Updater: an hourly scheduled task and a run at logon, both as the user ----------
+
+function UpdaterExe: String;
+begin
+  Result := ExpandConstant('{app}\updater\BlindCommanderUpdater.exe');
+end;
+
+procedure RegisterUpdater;
+var
+  Code: Integer;
+begin
+  Exec(ExpandConstant('{sys}\schtasks.exe'),
+    '/Create /F /SC HOURLY /MO 1 /TN "Blind Commander update" /TR "\"' + UpdaterExe + '\""',
+    '', SW_HIDE, ewWaitUntilTerminated, Code);
+  RegWriteStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'BlindCommanderUpdater', '"' + UpdaterExe + '"');
+end;
+
+procedure UnregisterUpdater;
+var
+  Code: Integer;
+begin
+  Exec(ExpandConstant('{sys}\schtasks.exe'), '/Delete /F /TN "Blind Commander update"', '', SW_HIDE, ewWaitUntilTerminated, Code);
+  RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'BlindCommanderUpdater');
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
   begin
+    RegisterUpdater;
     if JawsSelected then
       InstallJaws;
-    if WizardIsTaskSelected('nvda') and NvdaFound then
+    if WizardIsTaskSelected('nvda') and NvdaFound and not WizardSilent then
       HandOverToNvda;
   end;
 end;
@@ -562,6 +590,7 @@ var
 begin
   if CurUninstallStep = usUninstall then
   begin
+    UnregisterUpdater;
     Removed := False;
     Entries := TStringList.Create;
     try

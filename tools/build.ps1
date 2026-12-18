@@ -54,6 +54,10 @@ if (Test-Path -LiteralPath $ulaz) { [IO.Directory]::Delete($ulaz, $true) }
 foreach ($f in $files) { Copy-Item -LiteralPath $f.FullName -Destination $jawsOut }
 Copy-Item -LiteralPath $nvdaPackage.FullName -Destination $nvdaOut
 
+# --- Updater (built here, not copied from another project) -------------------------------
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'build-updater.ps1')
+if ($LASTEXITCODE -ne 0) { throw 'Updater build failed' }
+
 # --- License page text: both licenses, as the projects ship them ------------------------
 $licenceParts = @(
     @{ Title = 'JAWS scripts for Total Commander - MIT License'; Path = (Join-Path $JawsProject 'LICENSE') },
