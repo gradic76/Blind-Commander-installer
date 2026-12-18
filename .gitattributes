@@ -1,0 +1,3 @@
+# Inno Setup language files are copied byte by byte and must not be touched by line ending conversion.
+*.isl -text
+*.iss -text
