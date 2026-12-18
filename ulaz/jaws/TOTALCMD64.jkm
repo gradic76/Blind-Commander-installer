@@ -1,0 +1,39 @@
+; Total Commander JAWS scripts: key assignments
+; Copyright (c) 2026 author. MIT License.
+; Alt+digit (columns) and Alt+Shift+letter families: free in Total Commander 11.56 and in
+; JAWS 2025 defaults (Alt+8/9 only in the Classic Laptop layout).
+; Subject to change (decision 2026-11-17).
+
+[Common Keys]
+Alt+1=TcSayColumn1
+Alt+2=TcSayColumn2
+Alt+3=TcSayColumn3
+Alt+4=TcSayColumn4
+Alt+5=TcSayColumn5
+Alt+6=TcSayColumn6
+Alt+7=TcSayColumn7
+Alt+8=TcSayColumn8
+Alt+9=TcSayColumn9
+Alt+Shift+P=TcSayPath
+; folder tabs of the active panel (2026-12-06)
+Control+1=TcActivateTab
+Control+2=TcActivateTab
+Control+3=TcActivateTab
+Control+4=TcActivateTab
+Control+5=TcActivateTab
+Control+6=TcActivateTab
+Control+7=TcActivateTab
+Control+8=TcActivateTab
+Control+9=TcActivateTab
+Alt+Shift+T=TcTabsMenu
+; virtual review of Multi-Rename and other TC windows (2026-12-08, same key as the NVDA add-on)
+Alt+Shift+V=TcVirtualReview
+; Lister font size, Ctrl+0: back to the stored size, with a sound (decision 2026-11-20).
+; The main keyboard "+" and "-" are not assigned here, so they keep their key echo; the
+; scripts follow them in KeyPressedEvent.
+Control+0=TcListerZoomReset
+; Insert keys (decision of the author, 2026-12-06): both are JAWS keys; the JAWS key pressed
+; twice quickly marks the item in a file panel and moves down (TcJawsKeyTwice). No ExtInsert,
+; NumInsert or Insert lines: while one exists, the JAWS key runs it before JAWSKey and
+; IsSameScript is never true (measured 2026-11-25).
+JAWSKey=TcJawsKeyTwice

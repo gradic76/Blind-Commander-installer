@@ -1,0 +1,9 @@
+[Options]
+; JAWS's shared totalcmd64.jcf sets IndicateSelected=1, which adds "selected" in menus
+; and the drive menu; 2 adds "Not Selected" to every unmarked item (measured 2026-11-17).
+; 0 says neither; the scripts say "selected" for marked files themselves.
+IndicateSelected=0
+; JAWSInsertKey (which Insert keys are the JAWS key: 0 none, 1 numeric, 2 extended, 3 both):
+; both Insert keys are the JAWS key in TC; the JAWS key pressed twice quickly marks in a file
+; panel, Space marks as usual (author, 2026-12-06; no settings).
+JAWSInsertKey=3

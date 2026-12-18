@@ -1,0 +1,164 @@
+INFO - __main__ (15:25:24.510) - MainThread (4764):
+Starting NVDA version 2026.3.1 AMD64
+INFO - core.main (15:25:24.614) - MainThread (4764):
+Config dir: C:\nvcfg
+INFO - config.ConfigManager._loadConfig (15:25:24.618) - MainThread (4764):
+Loading config: C:\nvcfg\nvda.ini
+DEBUGWARNING - Python warning (15:25:26.333) - MainThread (4764):
+hwIo\ble\_io.pyc:21: DeprecationWarning: importing WinRTClientArgs from bleak.backends.winrt.client is deprecated, use bleak.args.winrt instead
+INFO - core.main (15:25:27.502) - MainThread (4764):
+Windows version: Windows 11 24H2 (10.0.26100.10253) workstation AMD64
+INFO - core.main (15:25:27.503) - MainThread (4764):
+Using Python version 3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]
+INFO - core.main (15:25:27.504) - MainThread (4764):
+Using comtypes version 1.4.16
+INFO - core.main (15:25:27.512) - MainThread (4764):
+Using configobj version 5.1.0 with validate version 1.0.1
+DEBUGWARNING - addonHandler._getAvailableAddonsFromPath (15:25:27.705) - MainThread (4764):
+Add-on addonUpdater is considered incompatible
+DEBUGWARNING - addonHandler._getAvailableAddonsFromPath (15:25:27.711) - MainThread (4764):
+Add-on spellcheck is considered incompatible
+DEBUGWARNING - addonHandler._getAvailableAddonsFromPath (15:25:27.712) - MainThread (4764):
+Add-on unigramPlus is considered incompatible
+DEBUGWARNING - addonStore.dataManager._DataManager._getCacheHash (15:25:27.713) - initialiseAvailableAddons (7280):
+Unable to get cache hash: HTTPSConnectionPool(host='addonstore.nvaccess.org', port=443): Max retries exceeded with url: /cacheHash.json (Caused by NameResolutionError("HTTPSConnection(host='addonstore.nvaccess.org', port=443): Failed to resolve 'addonstore.nvaccess.org' ([Errno 11001] getaddrinfo failed)"))
+DEBUGWARNING - addonHandler._getAvailableAddonsFromPath (15:25:27.714) - MainThread (4764):
+Add-on wintenApps is considered incompatible
+DEBUGWARNING - addonStore.dataManager._DataManager._getLatestAddonsDataForVersion (15:25:27.715) - initialiseAvailableAddons (7280):
+Unable to fetch addon data: HTTPSConnectionPool(host='addonstore.nvaccess.org', port=443): Max retries exceeded with url: /hr_HR/all/2026.3.1.json (Caused by NameResolutionError("HTTPSConnection(host='addonstore.nvaccess.org', port=443): Failed to resolve 'addonstore.nvaccess.org' ([Errno 11001] getaddrinfo failed)"))
+INFO - _asyncioEventLoop.initialize (15:25:27.837) - MainThread (4764):
+Initializing asyncio event loop
+DEBUGWARNING - Python warning (15:25:28.551) - MainThread (4764):
+pycaw\utils.pyc:289: UserWarning: COMError attempting to get property 6 from device <POINTER(IMMDevice) ptr=0x27b28b29360 at 27b2acad1d0>: COMError(-2147024809, 'The parameter is incorrect.', (None, None, None, 0, None))
+INFO - speechDictHandler.dictFormatUpgrade._doSynthVoiceDictBackupAndMove (15:25:28.561) - MainThread (4764):
+Upgrading voice dictionaries for silence
+INFO - synthDriverHandler.setSynth (15:25:28.562) - MainThread (4764):
+Loaded synthDriver silence
+INFO - mathPres.MathCAT.MathCAT.MathCAT.__init__ (15:25:28.646) - MainThread (4764):
+MathCAT 0.7.2 installed. Using rules dir: C:\nvda\include\nvda-mathcat\assets\Rules
+INFO - core._setUpWxApp (15:25:28.701) - MainThread (4764):
+Using wx version 4.2.4 msw (phoenix) wxWidgets 3.2.8
+INFO - braille.input.initialize (15:25:28.702) - MainThread (4764):
+Braille input initialized
+INFO - braille.initialize (15:25:28.702) - MainThread (4764):
+Using liblouis version 3.39.0
+INFO - braille.initialize (15:25:28.703) - MainThread (4764):
+Using pySerial version 3.5
+ERROR - braille.brailleHandler.BrailleHandler.setDisplayByName (15:25:28.705) - MainThread (4764):
+Error initializing display driver 'freedomScientific'
+Traceback (most recent call last):
+  File "braille\brailleHandler.pyc", line 463, in setDisplayByName
+  File "braille\brailleHandler.pyc", line 533, in _setDisplay
+  File "braille\brailleHandler.pyc", line 503, in _switchDisplay
+  File "extensionPoints\util.pyc", line 230, in callWithSupportedKwargs
+  File "brailleDisplayDrivers\freedomScientific.pyc", line 288, in __init__
+RuntimeError: No Freedom Scientific display found
+INFO - braille.brailleHandler.BrailleHandler._setDisplay (15:25:28.709) - MainThread (4764):
+Loaded braille display driver 'noBraille', current display has 0 cells.
+DEBUGWARNING - appModuleHandler.getProcessHandleFromProcessId (15:25:28.882) - MainThread (4764):
+Unable to open process for processId 4296
+Traceback (most recent call last):
+  File "appModuleHandler.pyc", line 201, in getProcessHandleFromProcessId
+PermissionError: [WinError 5] Access is denied.
+DEBUGWARNING - appModuleHandler.getProcessHandleFromProcessId (15:25:28.883) - MainThread (4764):
+Unable to get process handle for process 4296 using window enumeration and subsequently getting process handle from that window
+Traceback (most recent call last):
+  File "appModuleHandler.pyc", line 214, in getProcessHandleFromProcessId
+RuntimeError: No window handle found for process 4296 to create process handle
+INFO - core.main (15:25:28.965) - MainThread (4764):
+Java Access Bridge support initialized
+INFO - UIAHandler.UIAHandler.MTAThreadFunc (15:25:29.120) - UIAHandler.UIAHandler.MTAThread (6192):
+UIAutomation: IUIAutomation6
+DEBUGWARNING - inputCore.InputManager.loadUserGestureMap (15:25:29.154) - MainThread (4764):
+No user gesture map
+DEBUGWARNING - touchHandler.touchSupported (15:25:29.233) - MainThread (4764):
+Touch only supported on installed copies
+INFO - external:globalPlugins.MozillaAppsEnhancements.actualizadorRecursos.ActualizadorRecursos._ejecutarComprobacion (15:25:29.260) - ActRecursos_Mozilla (7860):
+ActualizadorRecursos: comprobando actualizaciones...
+INFO - external:globalPlugins.MozillaAppsEnhancements.actualizadorRecursos.ActualizadorRecursos._ejecutarComprobacion (15:25:29.261) - ActRecursos_Mozilla (7860):
+ActualizadorRecursos: sin conexión o error de red, reintentará: <urlopen error [Errno 11001] getaddrinfo failed>
+INFO - core.main (15:25:31.436) - MainThread (4764):
+NVDA initialized
+INFO - updateCheck.AutoUpdateChecker._started (15:25:31.437) - MainThread (4764):
+Performing automatic update check
+DEBUGWARNING - updateCheck.UpdateChecker._bg (15:25:31.442) - updateCheck.UpdateChecker.check (8248):
+Error checking for update
+Traceback (most recent call last):
+  File "urllib\request.pyc", line 1331, in do_open
+  File "http\client.pyc", line 1386, in request
+  File "http\client.pyc", line 1432, in _send_request
+  File "http\client.pyc", line 1381, in endheaders
+  File "http\client.pyc", line 1141, in _send_output
+  File "http\client.pyc", line 1085, in send
+  File "http\client.pyc", line 1520, in connect
+  File "http\client.pyc", line 1051, in connect
+  File "socket.pyc", line 844, in create_connection
+  File "socket.pyc", line 983, in getaddrinfo
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "updateCheck.pyc", line 387, in _bg
+  File "updateCheck.pyc", line 242, in checkForUpdate
+  File "urllib\request.pyc", line 189, in urlopen
+  File "urllib\request.pyc", line 489, in open
+  File "urllib\request.pyc", line 506, in _open
+  File "urllib\request.pyc", line 466, in _call_chain
+  File "urllib\request.pyc", line 1379, in https_open
+  File "urllib\request.pyc", line 1334, in do_open
+urllib.error.URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+IO - speech.speech.speak (15:25:31.465) - MainThread (4764):
+Speaking ['Radna površina', 'popis', CancellableSpeech (still valid)]
+DEBUGWARNING - characterProcessing._getSpeechSymbolsForLocale (15:25:31.511) - MainThread (4764):
+Error loading 'cldr' symbols for locale 'hr_HR'
+Traceback (most recent call last):
+  File "characterProcessing.pyc", line 419, in _getSpeechSymbolsForLocale
+  File "characterProcessing.pyc", line 817, in getSymbols
+  File "characterProcessing.pyc", line 66, in fetchLocaleData
+  File "characterProcessing.pyc", line 825, in _initSymbols
+FileNotFoundError: No 'cldr' data for locale 'hr_HR'
+DEBUGWARNING - characterProcessing._getSpeechSymbolsForLocale (15:25:31.552) - MainThread (4764):
+Error loading 'builtin' symbols for locale 'hr_HR'
+Traceback (most recent call last):
+  File "characterProcessing.pyc", line 419, in _getSpeechSymbolsForLocale
+  File "characterProcessing.pyc", line 817, in getSymbols
+  File "characterProcessing.pyc", line 66, in fetchLocaleData
+  File "characterProcessing.pyc", line 825, in _initSymbols
+FileNotFoundError: No 'builtin' data for locale 'hr_HR'
+DEBUGWARNING - appModuleHandler.getProcessHandleFromProcessId (15:25:35.904) - Dummy-5 (5656):
+Unable to open process for processId 0
+Traceback (most recent call last):
+  File "appModuleHandler.pyc", line 201, in getProcessHandleFromProcessId
+OSError: [WinError 87] The parameter is incorrect.
+DEBUGWARNING - appModuleHandler.getProcessHandleFromProcessId (15:25:35.908) - Dummy-5 (5656):
+Unable to get process handle for process 0 using window enumeration and subsequently getting process handle from that window
+Traceback (most recent call last):
+  File "appModuleHandler.pyc", line 214, in getProcessHandleFromProcessId
+RuntimeError: No window handle found for process 0 to create process handle
+DEBUGWARNING - appModuleHandler.AppModule._get_isAlive (15:25:35.964) - MainThread (4764):
+Process handle 0 for AppModule(appModuleHandler, appName='[system process]', processID=0) is invalid, assuming process is dead.
+DEBUGWARNING - appModuleHandler.getProcessHandleFromProcessId (15:25:35.968) - MainThread (4764):
+Unable to open process for processId 0
+Traceback (most recent call last):
+  File "appModuleHandler.pyc", line 201, in getProcessHandleFromProcessId
+OSError: [WinError 87] The parameter is incorrect.
+DEBUGWARNING - appModuleHandler.getProcessHandleFromProcessId (15:25:35.969) - MainThread (4764):
+Unable to get process handle for process 0 using window enumeration and subsequently getting process handle from that window
+Traceback (most recent call last):
+  File "appModuleHandler.pyc", line 214, in getProcessHandleFromProcessId
+RuntimeError: No window handle found for process 0 to create process handle
+IO - speech.speech.speak (15:25:35.979) - MainThread (4764):
+Speaking ['C:\\app\\probni.exe', 'prozor', CancellableSpeech (still valid)]
+IO - speech.speech.speak (15:25:35.984) - MainThread (4764):
+Speaking ['terminal', CancellableSpeech (still valid), 'C:\\Windows\\System32>                                                                                                    ']
+INFO - core.main (15:25:40.652) - MainThread (4764):
+Exiting
+WARNING - stdout (15:25:40.653) - MainThread (4764):
+###  PPOCR引擎子进程关闭！
+INFO - config.ConfigManager.save (15:25:40.661) - MainThread (4764):
+Base configuration saved
+INFO - _asyncioEventLoop.terminate (15:25:40.671) - MainThread (4764):
+Terminating asyncio event loop
+INFO - __main__ (15:25:41.046) - MainThread (4764):
+NVDA exit

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Total Commander JAWS scripts: names in Quick Settings. One language per JAWS folder, so
+     the language names are written each in its own language. -->
+<LocalizableDefinitions File="TOTALCMD64.qs">
+	<DisplayNameDefinitions>
+		<DisplayName ID="TcSettings" Text="Total Commander scripts">
+			<HelpMsg>Settings of the Total Commander JAWS scripts.</HelpMsg>
+		</DisplayName>
+		<DisplayName ID="TcSettings.Language" Text="Language / Jezik">
+			<HelpMsg>Language of the messages and help the scripts add. Total Commander's own words follow Total Commander's language.</HelpMsg>
+		</DisplayName>
+		<DisplayName ID="TcSettings.Language.en" Text="English"/>
+		<DisplayName ID="TcSettings.Language.cs" Text="Čeština"/>
+		<DisplayName ID="TcSettings.Language.da" Text="Dansk"/>
+		<DisplayName ID="TcSettings.Language.de" Text="Deutsch"/>
+		<DisplayName ID="TcSettings.Language.es" Text="Español"/>
+		<DisplayName ID="TcSettings.Language.fr" Text="Français"/>
+		<DisplayName ID="TcSettings.Language.hr" Text="Hrvatski"/>
+		<DisplayName ID="TcSettings.Language.it" Text="Italiano"/>
+		<DisplayName ID="TcSettings.Language.hu" Text="Magyar"/>
+		<DisplayName ID="TcSettings.Language.nl" Text="Nederlands"/>
+		<DisplayName ID="TcSettings.Language.nb" Text="Norsk"/>
+		<DisplayName ID="TcSettings.Language.pl" Text="Polski"/>
+		<DisplayName ID="TcSettings.Language.ro" Text="Română"/>
+		<DisplayName ID="TcSettings.Language.sk" Text="Slovenčina"/>
+		<DisplayName ID="TcSettings.Language.sl" Text="Slovenščina"/>
+		<DisplayName ID="TcSettings.Language.sr" Text="Srpski"/>
+		<DisplayName ID="TcSettings.Language.sv" Text="Svenska"/>
+		<DisplayName ID="TcSettings.Language.ru" Text="Русский"/>
+		<DisplayName ID="TcSettings.Language.uk" Text="Українська"/>
+		<DisplayName ID="TcSettings.Language.ko" Text="한국어"/>
+		<DisplayName ID="TcSettings.Language.zh" Text="中文"/>
+	</DisplayNameDefinitions>
+</LocalizableDefinitions>

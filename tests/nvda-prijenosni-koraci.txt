@@ -1,0 +1,7 @@
+# Variant B: second launch of the running portable NVDA's exe with the same config, own log, package as argument
+! Start-Process 'C:\nvda\nvda.exe' -ArgumentList '-c','C:\nvcfg','-f','C:\ncc\out\nvda2.log','-l','12','C:\app\nemovizTotalCommander-1.0.0.nvda-addon'
+! Start-Sleep 12
+! 'foreground: ' + [Fg]::Title()
+! Get-Process nvda | Select-Object Id, ProcessName | Out-String
+! [Msaa]::Dump([Fg]::Hwnd())
+! 'addon folder: ' + (Test-Path C:\nvcfg\addons\nemovizTotalCommander) + '; pending: ' + (Test-Path C:\nvcfg\addons\nemovizTotalCommander.pendingInstall)

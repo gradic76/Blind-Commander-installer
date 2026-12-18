@@ -1,16 +1,1 @@
-# Project notes for Claude (local only, see Skladiste\protokoli\novi-projekt.md)
-CLAUDE.md
-/.claude/
-.claude-chat.json
-/docs/dnevnik.md
-
-# Build output
-/ulaz/
-/installer/izlaz/
-/dist/
-bin/
-obj/
-
-# Windows
-Thumbs.db
-desktop.ini
+installer/izlaz/
