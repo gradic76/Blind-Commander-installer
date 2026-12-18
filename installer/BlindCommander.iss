@@ -65,6 +65,22 @@ Name: "english";    MessagesFile: "compiler:Default.isl"
 Name: "croatian";   MessagesFile: "jezici\Croatian.isl"
 Name: "serbian";    MessagesFile: "jezici\SerbianLatin.isl"
 Name: "serbiancyr"; MessagesFile: "jezici\SerbianCyrillic.isl"
+Name: "czech";      MessagesFile: "compiler:Languages\Czech.isl"
+Name: "danish";     MessagesFile: "compiler:Languages\Danish.isl"
+Name: "german";     MessagesFile: "compiler:Languages\German.isl"
+Name: "spanish";    MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "french";     MessagesFile: "compiler:Languages\French.isl"
+Name: "italian";    MessagesFile: "compiler:Languages\Italian.isl"
+Name: "hungarian";  MessagesFile: "compiler:Languages\Hungarian.isl"
+Name: "dutch";      MessagesFile: "compiler:Languages\Dutch.isl"
+Name: "norwegian";  MessagesFile: "compiler:Languages\Norwegian.isl"
+Name: "polish";     MessagesFile: "compiler:Languages\Polish.isl"
+Name: "slovak";     MessagesFile: "compiler:Languages\Slovak.isl"
+Name: "slovenian";  MessagesFile: "compiler:Languages\Slovenian.isl"
+Name: "swedish";    MessagesFile: "compiler:Languages\Swedish.isl"
+Name: "russian";    MessagesFile: "compiler:Languages\Russian.isl"
+Name: "ukrainian";  MessagesFile: "compiler:Languages\Ukrainian.isl"
+Name: "korean";     MessagesFile: "compiler:Languages\Korean.isl"
 
 [CustomMessages]
 english.GroupTasks=What to install
@@ -151,6 +167,8 @@ english.UninstallDone=The scripts were removed from the JAWS folders. The backup
 croatian.UninstallDone=Skripte su uklonjene iz JAWS-ovih mapa. Sigurnosne kopije (.bak) i vaše postavke ostale su. NVDA dodatak uklanja se u NVDA-u, u upravitelju dodataka.
 serbian.UninstallDone=Skripte su uklonjene iz JAWS fascikli. Rezervne kopije (.bak) i vaša podešavanja su ostala. NVDA dodatak se uklanja u NVDA, u upravniku dodataka.
 serbiancyr.UninstallDone=Скрипте су уклоњене из JAWS фасцикли. Резервне копије (.bak) и ваша подешавања су остала. NVDA додатак се уклања у NVDA, у управнику додатака.
+
+#include "poruke.iss"
 
 [Tasks]
 ; No '&' in the descriptions: JAWS reads it.

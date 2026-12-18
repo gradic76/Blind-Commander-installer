@@ -237,9 +237,9 @@ static class Updater
     static Dictionary<string, string> LoadTexts()
     {
         string lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        string file = Path.Combine(dir, "updater." + lang + ".ini");
-        if (!File.Exists(file)) file = Path.Combine(dir, "updater.en.ini");
-        return ReadIni(file, "Messages");
+        string file = Path.Combine(dir, "updater.texts.ini");
+        var result = ReadIni(file, lang);
+        return result.Count > 0 ? result : ReadIni(file, "en");
     }
 
     static Dictionary<string, string> ReadIni(string path, string section)
