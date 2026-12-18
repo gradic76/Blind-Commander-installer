@@ -169,11 +169,14 @@ serbian.UninstallDone=Skripte su uklonjene iz JAWS fascikli. Rezervne kopije (.b
 serbiancyr.UninstallDone=Скрипте су уклоњене из JAWS фасцикли. Резервне копије (.bak) и ваша подешавања су остала. NVDA додатак се уклања у NVDA, у управнику додатака.
 
 #include "poruke.iss"
+#include "poruke-tc.iss"
 
 [Tasks]
 ; No '&' in the descriptions: JAWS reads it.
 Name: "jaws"; Description: "{cm:TaskJaws}"; GroupDescription: "{cm:GroupTasks}"
 Name: "nvda"; Description: "{cm:TaskNvda}"; GroupDescription: "{cm:GroupTasks}"
+; Off by default: it changes the user's Total Commander settings, so the user asks for it.
+Name: "tcsettings"; Description: "{cm:TaskTc}"; GroupDescription: "{cm:GroupTasks}"; Flags: unchecked
 
 [InstallDelete]
 ; The packages are replaced as a whole, so nothing of an older version stays behind.
@@ -206,6 +209,14 @@ var
   LangPage: TWizardPage;
   LangCombo: TNewComboBox;
   InfoPage: TOutputMsgMemoWizardPage;
+  // Recommended Total Commander settings
+  TcPage: TInputFileWizardPage;
+  TcChangesPage: TOutputMsgMemoWizardPage;
+  TcIni: String;
+  TcRows: TStringList;
+
+function ExpandEnvironmentStrings(Src: String; Dst: String; Size: DWORD): DWORD;
+  external 'ExpandEnvironmentStringsW@kernel32.dll stdcall';
 
 function UserJawsBase: String;
 begin
@@ -349,10 +360,148 @@ begin
   Result := WizardIsTaskSelected('jaws') and (JawsTargets.Count > 0);
 end;
 
+// ---- Recommended Total Commander settings ---------------------------------------------
+
+function ExpandEnv(const S: String): String;
+var
+  Buf: String;
+  N: DWORD;
+begin
+  SetLength(Buf, 1024);
+  N := ExpandEnvironmentStrings(S, Buf, 1024);
+  if (N > 0) and (N <= 1024) then
+  begin
+    SetLength(Buf, N - 1);
+    Result := Buf;
+  end
+  else
+    Result := S;
+end;
+
+// The settings file the installed Total Commander uses (wincmd.ini), from the registry.
+function LocateTcIni: String;
+var
+  P: String;
+begin
+  Result := '';
+  P := '';
+  if not RegQueryStringValue(HKCU, 'Software\Ghisler\Total Commander', 'IniFileName', P) then
+    RegQueryStringValue(HKLM, 'Software\Ghisler\Total Commander', 'IniFileName', P);
+  if P <> '' then
+  begin
+    P := ExpandEnv(P);
+    if FileExists(P) then
+      Result := P;
+  end;
+end;
+
+// Row format: section|key|value|message id of the description
+procedure FillTcRows;
+begin
+  TcRows := TStringList.Create;
+  TcRows.Add('Layout|ButtonBar|0|DescButtonBar');
+  TcRows.Add('Layout|ButtonBarVertical|0|DescButtonBarVertical');
+  TcRows.Add('Layout|DriveBar1|0|DescDriveBar1');
+  TcRows.Add('Layout|DriveBar2|0|DescDriveBar2');
+  TcRows.Add('Layout|CmdLine|0|DescCmdLine');
+  TcRows.Add('Layout|KeyButtons|0|DescKeyButtons');
+  TcRows.Add('Layout|HistoryHotlistButtons|0|DescHistoryHotlistButtons');
+  TcRows.Add('Layout|BreadCrumbBar|0|DescBreadCrumbBar');
+  TcRows.Add('Configuration|DarkMode|2|DescDarkMode');
+  TcRows.Add('Configuration|AutoUpdateCheck|0|DescAutoUpdateCheck');
+  TcRows.Add('Configuration|Showicons|0|DescShowicons');
+  TcRows.Add('Configuration|DirBrackets|0|DescDirBrackets');
+  TcRows.Add('Configuration|RenameSelOnlyName|1|DescRenameSelOnlyName');
+  TcRows.Add('Configuration|AltSearch|3|DescAltSearch');
+  TcRows.Add('Configuration|ShowHiddenSystem|0|DescShowHiddenSystem');
+end;
+
+function RowPart(const Row: String; Index: Integer): String;
+var
+  I, Start, N: Integer;
+  AtEnd: Boolean;
+begin
+  Result := '';
+  Start := 1;
+  N := 0;
+  for I := 1 to Length(Row) + 1 do
+  begin
+    AtEnd := I > Length(Row);
+    if not AtEnd then
+      AtEnd := Row[I] = '|';
+    if AtEnd then
+    begin
+      if N = Index then
+      begin
+        Result := Copy(Row, Start, I - Start);
+        Exit;
+      end;
+      N := N + 1;
+      Start := I + 1;
+    end;
+  end;
+end;
+
+// Total Commander writes its settings file when it exits, so it must be closed first.
+function TcRunning: Boolean;
+begin
+  Result := FindWindowByClassName('TTOTAL_CMD') <> 0;
+end;
+
+function TcBackupName: String;
+begin
+  Result := TcIni + '.' + GetDateTimeString('yyyymmdd', #0, #0) + '.bak';
+end;
+
+function TcRowChanges(const Row: String): Boolean;
+begin
+  Result := Trim(GetIniString(RowPart(Row, 0), RowPart(Row, 1), '', TcIni)) <> RowPart(Row, 2);
+end;
+
+procedure FillTcChanges;
+var
+  I, Count: Integer;
+  Text, Old: String;
+begin
+  Text := FmtMessage(CustomMessage('TcChgHead'), [TcIni, ExtractFileName(TcBackupName)]) + #13#10#13#10;
+  Count := 0;
+  for I := 0 to TcRows.Count - 1 do
+    if TcRowChanges(TcRows[I]) then
+    begin
+      Old := Trim(GetIniString(RowPart(TcRows[I], 0), RowPart(TcRows[I], 1), '', TcIni));
+      if Old = '' then
+        Old := CustomMessage('TcNotSet');
+      Text := Text + FmtMessage(CustomMessage('TcChgLine'), [CustomMessage(RowPart(TcRows[I], 3)),
+        RowPart(TcRows[I], 0), RowPart(TcRows[I], 1), Old, RowPart(TcRows[I], 2)]) + #13#10;
+      Count := Count + 1;
+    end;
+  if Count = 0 then
+    Text := CustomMessage('TcChgNone');
+  TcChangesPage.RichEditViewer.Lines.Text := Text;
+end;
+
+// A copy of the file first, then only the keys that differ; the rest of the file is untouched.
+procedure ApplyTcSettings;
+var
+  I: Integer;
+begin
+  CopyFile(TcIni, TcBackupName, True);
+  for I := 0 to TcRows.Count - 1 do
+    if TcRowChanges(TcRows[I]) then
+      SetIniString(RowPart(TcRows[I], 0), RowPart(TcRows[I], 1), RowPart(TcRows[I], 2), TcIni);
+end;
+
+function TcSelected: Boolean;
+begin
+  Result := WizardIsTaskSelected('tcsettings') and not WizardSilent;
+end;
+
 procedure InitializeWizard;
 var
   Prompt: TNewStaticText;
 begin
+  FillTcRows;
+  TcIni := LocateTcIni;
   ScanJaws;
   NvdaFound := DetectNvda;
 
@@ -395,6 +544,13 @@ begin
 
   InfoPage := CreateOutputMsgMemoPage(LangPage.ID, CustomMessage('InfoTitle'), CustomMessage('InfoSub'),
     CustomMessage('InfoLabel'), '');
+
+  // Where the settings file is, when the registry does not say (a portable Total Commander)
+  TcPage := CreateInputFilePage(InfoPage.ID, CustomMessage('TcLocTitle'), CustomMessage('TcLocTitle'),
+    CustomMessage('TcLocSub'));
+  TcPage.Add(CustomMessage('TcLocPrompt'), CustomMessage('TcLocFilter'), '.ini');
+  TcPage.Values[0] := TcIni;
+  TcChangesPage := CreateOutputMsgMemoPage(TcPage.ID, CustomMessage('TaskTc'), CustomMessage('TcChgSub'), '', '');
 end;
 
 function ShouldSkipPage(PageID: Integer): Boolean;
@@ -402,6 +558,32 @@ begin
   Result := False;
   if (PageID = LangPage.ID) or (PageID = InfoPage.ID) then
     Result := not JawsSelected;
+  // The location page only when the registry did not give a file
+  if PageID = TcPage.ID then
+    Result := not TcSelected or (LocateTcIni <> '');
+  if PageID = TcChangesPage.ID then
+    Result := not TcSelected;
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  Result := True;
+  if CurPageID = TcPage.ID then
+  begin
+    if not FileExists(TcPage.Values[0]) then
+    begin
+      MsgBox(CustomMessage('TcLocMissing'), mbError, MB_OK);
+      Result := False;
+    end
+    else
+      TcIni := TcPage.Values[0];
+  end;
+  if (CurPageID = TcChangesPage.ID) or (CurPageID = wpReady) then
+    if TcSelected and TcRunning then
+    begin
+      MsgBox(CustomMessage('TcClose'), mbInformation, MB_OK);
+      Result := False;
+    end;
 end;
 
 procedure SetTaskState(const CaptionKey, MissingKey: String; Found: Boolean);
@@ -442,6 +624,8 @@ begin
   end;
   if CurPageID = InfoPage.ID then
     FillInfoPage;
+  if CurPageID = TcChangesPage.ID then
+    FillTcChanges;
   if CurPageID = wpFinished then
   begin
     if JawsSelected then
@@ -575,6 +759,10 @@ begin
   if CurStep = ssPostInstall then
   begin
     RegisterUpdater;
+    // Recommended settings only on a hand-made install, never on a silent update:
+    // the user may have changed them since.
+    if TcSelected and (TcIni <> '') and not TcRunning then
+      ApplyTcSettings;
     if JawsSelected then
       InstallJaws;
     if WizardIsTaskSelected('nvda') and NvdaFound and not WizardSilent then
