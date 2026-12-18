@@ -158,10 +158,6 @@ croatian.FinishJaws=Ponovno pokrenite JAWS da bi se učitala nova mapa tipki.
 serbian.FinishJaws=Ponovo pokrenite JAWS da bi se učitala nova mapa tastera.
 serbiancyr.FinishJaws=Поново покрените JAWS да би се учитала нова мапа тастера.
 
-english.FinishNvda=NVDA will ask you to confirm the installation of the add-on and to restart NVDA.
-croatian.FinishNvda=NVDA će tražiti potvrdu instalacije dodatka i ponovno pokretanje NVDA.
-serbian.FinishNvda=NVDA će tražiti potvrdu instalacije dodatka i ponovno pokretanje NVDA.
-serbiancyr.FinishNvda=NVDA ће тражити потврду инсталације додатка и поновно покретање NVDA.
 
 english.UninstallDone=The scripts were removed from the JAWS folders. The backups (.bak) and your settings were kept. The NVDA add-on is removed in NVDA, in the add-on manager.
 croatian.UninstallDone=Skripte su uklonjene iz JAWS-ovih mapa. Sigurnosne kopije (.bak) i vaše postavke ostale su. NVDA dodatak uklanja se u NVDA-u, u upravitelju dodataka.
@@ -215,6 +211,8 @@ var
   TcIni: String;
   TcRows: TStringList;
   PostPage: TOutputMsgMemoWizardPage;
+  // True when a key map differs from the one JAWS already has (or there was none)
+  JkmChanged: Boolean;
 
 function ExpandEnvironmentStrings(Src: String; Dst: String; Size: DWORD): DWORD;
   external 'ExpandEnvironmentStringsW@kernel32.dll stdcall';
@@ -562,14 +560,10 @@ end;
 function PostText: String;
 begin
   Result := '';
-  if JawsSelected then
+  // JAWS needs a restart only for a changed key map (.jkm); scripts are compiled by the installer.
+  // NVDA says its own restart message after the add-on is accepted, so we say nothing about it.
+  if JawsSelected and JkmChanged then
     Result := CustomMessage('FinishJaws');
-  if WizardIsTaskSelected('nvda') and NvdaFound then
-  begin
-    if Result <> '' then
-      Result := Result + #13#10#13#10;
-    Result := Result + CustomMessage('FinishNvda');
-  end;
 end;
 
 function ShouldSkipPage(PageID: Integer): Boolean;
@@ -709,6 +703,10 @@ begin
         BackupPattern(Dest, 'TOTALCMD64.*', Stamp);
         BackupPattern(Dest, 'TOTALCMD64_*', Stamp);
       end;
+      if not FileExists(Dest + '\TOTALCMD64.jkm') then
+        JkmChanged := True
+      else if GetSHA256OfFile(Dest + '\TOTALCMD64.jkm') <> GetSHA256OfFile(ExpandConstant('{app}\jaws\TOTALCMD64.jkm')) then
+        JkmChanged := True;
       CopyFiles(ExpandConstant('{app}\jaws'), Dest);
 
       // Only our lines in the user's .jcf
