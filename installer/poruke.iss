@@ -17,7 +17,6 @@ czech.InfoLabel=Skripty se zkopírují do těchto složek nastavení JAWS a pře
 czech.InfoItem=JAWS %1, složka jazyka %2
 czech.InfoBackup=Před kopírováním se každý existující soubor TOTALCMD64.* v těchto složkách uloží vedle originálu jako NÁZEV.přípona.datum.bak, například TOTALCMD64.jss.20261218.bak. Vaše nastavení v TOTALCMD64.jcf zůstanou: zapisují se tam jen naše řádky. Poté je nutné JAWS znovu spustit kvůli mapě kláves (.jkm).
 czech.CompileFail=Skripty byly zkopírovány do složky %2 pro JAWS %1, ale překlad se nezdařil. JAWS je přeloží sám při prvním použití Total Commanderu, nebo spusťte instalaci znovu.
-czech.FinishJaws=Restartujte JAWS, aby se načetla nová mapa kláves.
 czech.UninstallDone=Skripty byly odstraněny ze složek JAWS. Zálohy (.bak) a vaše nastavení zůstaly. Doplněk NVDA se odstraňuje v NVDA, ve správci doplňků.
 
 danish.GroupTasks=Hvad skal installeres
@@ -34,7 +33,6 @@ danish.InfoLabel=Scriptene kopieres til disse mapper med JAWS-indstillinger og k
 danish.InfoItem=JAWS %1, sprogmappe %2
 danish.InfoBackup=Før noget kopieres, gemmes hver eksisterende fil TOTALCMD64.* i disse mapper ved siden af originalen som NAVN.filtype.dato.bak, for eksempel TOTALCMD64.jss.20261218.bak. Dine egne indstillinger i TOTALCMD64.jcf bevares: kun vores linjer sættes dér. Bagefter skal JAWS genstartes på grund af tastekortet (.jkm).
 danish.CompileFail=Scriptene blev kopieret til mappen %2 for JAWS %1, men kompileringen mislykkedes. JAWS kompilerer dem selv, første gang Total Commander bruges, eller kør installationen igen.
-danish.FinishJaws=Genstart JAWS, så det nye tastekort bliver indlæst.
 danish.UninstallDone=Scriptene blev fjernet fra JAWS-mapperne. Sikkerhedskopierne (.bak) og dine indstillinger blev bevaret. NVDA-tilføjelsen fjernes i NVDA, i tilføjelsesstyringen.
 
 german.GroupTasks=Was installiert werden soll
@@ -51,7 +49,6 @@ german.InfoLabel=Die Skripte werden in diese JAWS-Einstellungsordner kopiert und
 german.InfoItem=JAWS %1, Sprachordner %2
 german.InfoBackup=Bevor etwas kopiert wird, wird jede vorhandene Datei TOTALCMD64.* in diesen Ordnern neben dem Original als NAME.Erweiterung.Datum.bak gesichert, zum Beispiel TOTALCMD64.jss.20261218.bak. Ihre eigenen Einstellungen in TOTALCMD64.jcf bleiben erhalten: Dort werden nur unsere Zeilen gesetzt. Danach muss JAWS wegen der Tastenzuordnung (.jkm) neu gestartet werden.
 german.CompileFail=Die Skripte wurden in den Ordner %2 für JAWS %1 kopiert, aber das Kompilieren ist fehlgeschlagen. JAWS kompiliert sie bei der ersten Verwendung von Total Commander selbst, oder führen Sie die Installation erneut aus.
-german.FinishJaws=Starten Sie JAWS neu, damit die neue Tastenzuordnung geladen wird.
 german.UninstallDone=Die Skripte wurden aus den JAWS-Ordnern entfernt. Die Sicherungen (.bak) und Ihre Einstellungen blieben erhalten. Das NVDA-Add-on wird in NVDA im Add-on-Manager entfernt.
 
 spanish.GroupTasks=Qué instalar
@@ -68,7 +65,6 @@ spanish.InfoLabel=Los scripts se copiarán a estas carpetas de configuración de
 spanish.InfoItem=JAWS %1, carpeta de idioma %2
 spanish.InfoBackup=Antes de copiar nada, cada archivo TOTALCMD64.* existente en estas carpetas se guarda junto al original como NOMBRE.extensión.fecha.bak, por ejemplo TOTALCMD64.jss.20261218.bak. Su configuración propia en TOTALCMD64.jcf se conserva: allí solo se escriben nuestras líneas. Después hay que reiniciar JAWS por el mapa de teclas (.jkm).
 spanish.CompileFail=Los scripts se copiaron a la carpeta %2 de JAWS %1, pero la compilación falló. JAWS los compilará solo al usar Total Commander por primera vez, o ejecute de nuevo el instalador.
-spanish.FinishJaws=Reinicie JAWS para que se cargue el nuevo mapa de teclas.
 spanish.UninstallDone=Los scripts se quitaron de las carpetas de JAWS. Se conservaron las copias de seguridad (.bak) y su configuración. El complemento de NVDA se quita en NVDA, en el gestor de complementos.
 
 french.GroupTasks=Éléments à installer
@@ -85,7 +81,6 @@ french.InfoLabel=Les scripts seront copiés dans ces dossiers de paramètres JAW
 french.InfoItem=JAWS %1, dossier de langue %2
 french.InfoBackup=Avant toute copie, chaque fichier TOTALCMD64.* existant dans ces dossiers est enregistré à côté de l'original sous la forme NOM.extension.date.bak, par exemple TOTALCMD64.jss.20261218.bak. Vos propres paramètres dans TOTALCMD64.jcf sont conservés : seules nos lignes y sont écrites. Ensuite, JAWS doit être redémarré à cause de la table des touches (.jkm).
 french.CompileFail=Les scripts ont été copiés dans le dossier %2 de JAWS %1, mais la compilation a échoué. JAWS les compilera lui-même à la première utilisation de Total Commander, ou relancez l'installation.
-french.FinishJaws=Redémarrez JAWS pour que la nouvelle table des touches soit chargée.
 french.UninstallDone=Les scripts ont été supprimés des dossiers JAWS. Les sauvegardes (.bak) et vos paramètres ont été conservés. Le module NVDA se supprime dans NVDA, dans le gestionnaire de modules complémentaires.
 
 italian.GroupTasks=Cosa installare
@@ -102,7 +97,6 @@ italian.InfoLabel=Gli script verranno copiati in queste cartelle delle impostazi
 italian.InfoItem=JAWS %1, cartella della lingua %2
 italian.InfoBackup=Prima di copiare qualsiasi cosa, ogni file TOTALCMD64.* esistente in queste cartelle viene salvato accanto all'originale come NOME.estensione.data.bak, ad esempio TOTALCMD64.jss.20261218.bak. Le impostazioni personali in TOTALCMD64.jcf vengono mantenute: vi si scrivono solo le nostre righe. In seguito è necessario riavviare JAWS a causa della mappa dei tasti (.jkm).
 italian.CompileFail=Gli script sono stati copiati nella cartella %2 di JAWS %1, ma la compilazione non è riuscita. JAWS li compilerà da solo al primo utilizzo di Total Commander, oppure eseguire di nuovo il programma di installazione.
-italian.FinishJaws=Riavviare JAWS per caricare la nuova mappa dei tasti.
 italian.UninstallDone=Gli script sono stati rimossi dalle cartelle di JAWS. Le copie di sicurezza (.bak) e le impostazioni personali sono state mantenute. Il componente aggiuntivo NVDA si rimuove in NVDA, nella gestione dei componenti aggiuntivi.
 
 hungarian.GroupTasks=Mit telepítsen
@@ -119,7 +113,6 @@ hungarian.InfoLabel=A szkriptek ezekbe a JAWS-beállításmappákba kerülnek m�
 hungarian.InfoItem=JAWS %1, nyelvi mappa: %2
 hungarian.InfoBackup=Mielőtt bármit másolna, a telepítő ezekben a mappákban minden meglévő TOTALCMD64.* fájlt elment az eredeti mellé NÉV.kiterjesztés.dátum.bak néven, például TOTALCMD64.jss.20261218.bak. A TOTALCMD64.jcf fájlban lévő saját beállításai megmaradnak: csak a mi soraink kerülnek bele. Utána a billentyűkiosztás (.jkm) miatt újra kell indítani a JAWS-t.
 hungarian.CompileFail=A szkriptek átmásolódtak a JAWS %1 %2 mappájába, de a fordítás nem sikerült. A JAWS a Total Commander első használatakor maga lefordítja őket, vagy futtassa újra a telepítőt.
-hungarian.FinishJaws=Indítsa újra a JAWS-t, hogy az új billentyűkiosztás betöltődjön.
 hungarian.UninstallDone=A szkriptek eltávolításra kerültek a JAWS mappáiból. A biztonsági másolatok (.bak) és a beállításai megmaradtak. Az NVDA-bővítményt az NVDA-ban, a bővítménykezelőben lehet eltávolítani.
 
 dutch.GroupTasks=Wat moet worden geïnstalleerd
@@ -136,7 +129,6 @@ dutch.InfoLabel=De scripts worden gekopieerd naar deze JAWS-instellingenmappen e
 dutch.InfoItem=JAWS %1, taalmap %2
 dutch.InfoBackup=Voordat er iets wordt gekopieerd, wordt elk bestaand bestand TOTALCMD64.* in deze mappen naast het origineel opgeslagen als NAAM.extensie.datum.bak, bijvoorbeeld TOTALCMD64.jss.20261218.bak. Uw eigen instellingen in TOTALCMD64.jcf blijven behouden: daar worden alleen onze regels ingesteld. Daarna moet JAWS opnieuw worden gestart vanwege de toetsenindeling (.jkm).
 dutch.CompileFail=De scripts zijn gekopieerd naar de map %2 voor JAWS %1, maar het compileren is mislukt. JAWS compileert ze zelf bij het eerste gebruik van Total Commander, of voer de installatie opnieuw uit.
-dutch.FinishJaws=Start JAWS opnieuw zodat de nieuwe toetsenindeling wordt geladen.
 dutch.UninstallDone=De scripts zijn verwijderd uit de JAWS-mappen. De back-ups (.bak) en uw instellingen zijn bewaard. De NVDA-add-on verwijdert u in NVDA, in de add-onbeheerder.
 
 norwegian.GroupTasks=Hva som skal installeres
@@ -153,7 +145,6 @@ norwegian.InfoLabel=Skriptene kopieres til disse mappene med JAWS-innstillinger 
 norwegian.InfoItem=JAWS %1, språkmappe %2
 norwegian.InfoBackup=Før noe kopieres, lagres hver eksisterende fil TOTALCMD64.* i disse mappene ved siden av originalen som NAVN.filtype.dato.bak, for eksempel TOTALCMD64.jss.20261218.bak. Dine egne innstillinger i TOTALCMD64.jcf beholdes: bare våre linjer settes inn der. Etterpå må JAWS startes på nytt på grunn av tastekartet (.jkm).
 norwegian.CompileFail=Skriptene ble kopiert til mappen %2 for JAWS %1, men kompileringen mislyktes. JAWS kompilerer dem selv første gang Total Commander brukes, eller kjør installasjonen på nytt.
-norwegian.FinishJaws=Start JAWS på nytt slik at det nye tastekartet lastes inn.
 norwegian.UninstallDone=Skriptene ble fjernet fra JAWS-mappene. Sikkerhetskopiene (.bak) og innstillingene dine ble beholdt. NVDA-tillegget fjernes i NVDA, i tilleggsbehandleren.
 
 polish.GroupTasks=Co zainstalować
@@ -170,7 +161,6 @@ polish.InfoLabel=Skrypty zostaną skopiowane do tych folderów ustawień JAWS i 
 polish.InfoItem=JAWS %1, folder języka %2
 polish.InfoBackup=Przed skopiowaniem czegokolwiek każdy istniejący plik TOTALCMD64.* w tych folderach jest zapisywany obok oryginału jako NAZWA.rozszerzenie.data.bak, na przykład TOTALCMD64.jss.20261218.bak. Własne ustawienia w TOTALCMD64.jcf zostają: zapisywane są tam tylko nasze wiersze. Potem trzeba ponownie uruchomić JAWS z powodu mapy klawiszy (.jkm).
 polish.CompileFail=Skrypty zostały skopiowane do folderu %2 dla JAWS %1, ale kompilacja się nie powiodła. JAWS skompiluje je sam przy pierwszym użyciu Total Commandera albo uruchom instalator ponownie.
-polish.FinishJaws=Uruchom ponownie JAWS, aby wczytać nową mapę klawiszy.
 polish.UninstallDone=Skrypty zostały usunięte z folderów JAWS. Kopie zapasowe (.bak) i ustawienia zostały zachowane. Dodatek NVDA usuwa się w NVDA, w menedżerze dodatków.
 
 slovak.GroupTasks=Čo nainštalovať
@@ -187,7 +177,6 @@ slovak.InfoLabel=Skripty sa skopírujú do týchto priečinkov nastavení JAWS a
 slovak.InfoItem=JAWS %1, priečinok jazyka %2
 slovak.InfoBackup=Pred kopírovaním sa každý existujúci súbor TOTALCMD64.* v týchto priečinkoch uloží vedľa originálu ako NÁZOV.prípona.dátum.bak, napríklad TOTALCMD64.jss.20261218.bak. Vaše vlastné nastavenia v TOTALCMD64.jcf zostanú: zapisujú sa tam len naše riadky. Potom je potrebné JAWS znova spustiť kvôli mape klávesov (.jkm).
 slovak.CompileFail=Skripty sa skopírovali do priečinka %2 pre JAWS %1, ale preklad zlyhal. JAWS ich preloží sám pri prvom použití Total Commandera, alebo spustite inštaláciu znova.
-slovak.FinishJaws=Reštartujte JAWS, aby sa načítala nová mapa klávesov.
 slovak.UninstallDone=Skripty sa odstránili z priečinkov JAWS. Zálohy (.bak) a vaše nastavenia zostali. Doplnok NVDA sa odstraňuje v NVDA, v správcovi doplnkov.
 
 slovenian.GroupTasks=Kaj namestiti
@@ -204,7 +193,6 @@ slovenian.InfoLabel=Skripte bodo kopirane v te mape z nastavitvami JAWS in preve
 slovenian.InfoItem=JAWS %1, jezikovna mapa %2
 slovenian.InfoBackup=Preden se karkoli skopira, se vsaka obstoječa datoteka TOTALCMD64.* v teh mapah shrani ob izvirniku kot IME.končnica.datum.bak, na primer TOTALCMD64.jss.20261218.bak. Vaše lastne nastavitve v TOTALCMD64.jcf ostanejo: tja se zapišejo samo naše vrstice. Nato je treba JAWS znova zagnati zaradi razporeditve tipk (.jkm).
 slovenian.CompileFail=Skripte so bile kopirane v mapo %2 za JAWS %1, vendar prevajanje ni uspelo. JAWS jih bo prevedel sam ob prvi uporabi programa Total Commander ali pa znova zaženite namestitev.
-slovenian.FinishJaws=Znova zaženite JAWS, da se naloži nova razporeditev tipk.
 slovenian.UninstallDone=Skripte so bile odstranjene iz map JAWS. Varnostne kopije (.bak) in vaše nastavitve so ostale. Dodatek NVDA se odstrani v NVDA, v upravitelju dodatkov.
 
 swedish.GroupTasks=Vad som ska installeras
@@ -221,7 +209,6 @@ swedish.InfoLabel=Skripten kopieras till dessa mappar med JAWS-inställningar oc
 swedish.InfoItem=JAWS %1, språkmapp %2
 swedish.InfoBackup=Innan något kopieras sparas varje befintlig fil TOTALCMD64.* i dessa mappar bredvid originalet som NAMN.filändelse.datum.bak, till exempel TOTALCMD64.jss.20261218.bak. Dina egna inställningar i TOTALCMD64.jcf behålls: bara våra rader skrivs dit. Efteråt måste JAWS startas om på grund av tangentkartan (.jkm).
 swedish.CompileFail=Skripten kopierades till mappen %2 för JAWS %1, men kompileringen misslyckades. JAWS kompilerar dem själv första gången Total Commander används, eller kör installationen igen.
-swedish.FinishJaws=Starta om JAWS så att den nya tangentkartan läses in.
 swedish.UninstallDone=Skripten togs bort från JAWS-mapparna. Säkerhetskopiorna (.bak) och dina inställningar behölls. NVDA-tillägget tas bort i NVDA, i tilläggshanteraren.
 
 russian.GroupTasks=Что установить
@@ -238,7 +225,6 @@ russian.InfoLabel=Скрипты будут скопированы в эти п�
 russian.InfoItem=JAWS %1, папка языка %2
 russian.InfoBackup=Перед копированием каждый существующий файл TOTALCMD64.* в этих папках сохраняется рядом с оригиналом как ИМЯ.расширение.дата.bak, например TOTALCMD64.jss.20261218.bak. Ваши собственные настройки в TOTALCMD64.jcf сохраняются: туда записываются только наши строки. После этого JAWS нужно перезапустить из-за раскладки клавиш (.jkm).
 russian.CompileFail=Скрипты скопированы в папку %2 для JAWS %1, но компиляция не удалась. JAWS скомпилирует их сам при первом использовании Total Commander, либо запустите установку снова.
-russian.FinishJaws=Перезапустите JAWS, чтобы загрузилась новая раскладка клавиш.
 russian.UninstallDone=Скрипты удалены из папок JAWS. Резервные копии (.bak) и ваши настройки сохранены. Дополнение NVDA удаляется в NVDA, в диспетчере дополнений.
 
 ukrainian.GroupTasks=Що встановити
@@ -255,7 +241,6 @@ ukrainian.InfoLabel=Скрипти буде скопійовано в ці те�
 ukrainian.InfoItem=JAWS %1, тека мови %2
 ukrainian.InfoBackup=Перед копіюванням кожен наявний файл TOTALCMD64.* у цих теках зберігається поруч з оригіналом як ІМ'Я.розширення.дата.bak, наприклад TOTALCMD64.jss.20261218.bak. Ваші власні налаштування в TOTALCMD64.jcf зберігаються: туди записуються лише наші рядки. Після цього JAWS потрібно перезапустити через розкладку клавіш (.jkm).
 ukrainian.CompileFail=Скрипти скопійовано в теку %2 для JAWS %1, але компіляція не вдалася. JAWS скомпілює їх сам під час першого використання Total Commander, або запустіть встановлення знову.
-ukrainian.FinishJaws=Перезапустіть JAWS, щоб завантажилася нова розкладка клавіш.
 ukrainian.UninstallDone=Скрипти видалено з тек JAWS. Резервні копії (.bak) і ваші налаштування збережено. Додаток NVDA видаляється в NVDA, у диспетчері додатків.
 
 korean.GroupTasks=설치할 항목
@@ -272,5 +257,4 @@ korean.InfoLabel=스크립트가 다음 JAWS 설정 폴더에 복사되고 컴�
 korean.InfoItem=JAWS %1, 언어 폴더 %2
 korean.InfoBackup=복사하기 전에 이 폴더에 있는 기존 TOTALCMD64.* 파일은 원본 옆에 이름.확장자.날짜.bak 형식(예: TOTALCMD64.jss.20261218.bak)으로 저장됩니다. TOTALCMD64.jcf의 사용자 설정은 유지되며, 해당 파일에는 우리 줄만 기록됩니다. 그 후 키 맵(.jkm) 때문에 JAWS를 다시 시작해야 합니다.
 korean.CompileFail=스크립트를 JAWS %1의 %2 폴더에 복사했지만 컴파일에 실패했습니다. Total Commander를 처음 사용할 때 JAWS가 직접 컴파일하거나, 설치 프로그램을 다시 실행하십시오.
-korean.FinishJaws=새 키 맵이 적용되도록 JAWS를 다시 시작하십시오.
 korean.UninstallDone=JAWS 폴더에서 스크립트를 제거했습니다. 백업(.bak)과 사용자 설정은 유지되었습니다. NVDA 추가 기능은 NVDA의 추가 기능 관리자에서 제거합니다.

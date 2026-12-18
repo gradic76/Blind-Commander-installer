@@ -153,10 +153,6 @@ croatian.CompileFail=Skripte su kopirane u mapu %2 za JAWS %1, ali prevođenje n
 serbian.CompileFail=Skripte su kopirane u fasciklu %2 za JAWS %1, ali prevođenje nije uspelo. JAWS će ih sam prevesti pri prvom korišćenju Total Commandera, ili ponovo pokrenite instalaciju.
 serbiancyr.CompileFail=Скрипте су копиране у фасциклу %2 за JAWS %1, али превођење није успело. JAWS ће их сам превести при првом коришћењу Total Commandera, или поново покрените инсталацију.
 
-english.FinishJaws=Restart JAWS so that the new key map takes effect.
-croatian.FinishJaws=Ponovno pokrenite JAWS da bi se učitala nova mapa tipki.
-serbian.FinishJaws=Ponovo pokrenite JAWS da bi se učitala nova mapa tastera.
-serbiancyr.FinishJaws=Поново покрените JAWS да би се учитала нова мапа тастера.
 
 
 english.UninstallDone=The scripts were removed from the JAWS folders. The backups (.bak) and your settings were kept. The NVDA add-on is removed in NVDA, in the add-on manager.
@@ -210,9 +206,6 @@ var
   TcChangesPage: TOutputMsgMemoWizardPage;
   TcIni: String;
   TcRows: TStringList;
-  PostPage: TOutputMsgMemoWizardPage;
-  // True when a key map differs from the one JAWS already has (or there was none)
-  JkmChanged: Boolean;
 
 function ExpandEnvironmentStrings(Src: String; Dst: String; Size: DWORD): DWORD;
   external 'ExpandEnvironmentStringsW@kernel32.dll stdcall';
@@ -550,20 +543,6 @@ begin
   TcPage.Add(CustomMessage('TcLocPrompt'), CustomMessage('TcLocFilter'), '.ini');
   TcPage.Values[0] := TcIni;
   TcChangesPage := CreateOutputMsgMemoPage(TcPage.ID, CustomMessage('TaskTc'), CustomMessage('TcChgSub'), '', '');
-
-  // After the install, before the Finished page
-  PostPage := CreateOutputMsgMemoPage(wpInstalling, CustomMessage('PostTitle'), CustomMessage('PostSub'), '', '');
-end;
-
-// What the user still has to do after the install: a page of its own after the install,
-// because the text on the Finished page can be cut off and is not read as a page.
-function PostText: String;
-begin
-  Result := '';
-  // JAWS needs a restart only for a changed key map (.jkm); scripts are compiled by the installer.
-  // NVDA says its own restart message after the add-on is accepted, so we say nothing about it.
-  if JawsSelected and JkmChanged then
-    Result := CustomMessage('FinishJaws');
 end;
 
 function ShouldSkipPage(PageID: Integer): Boolean;
@@ -576,8 +555,6 @@ begin
     Result := not TcSelected or (LocateTcIni <> '');
   if PageID = TcChangesPage.ID then
     Result := not TcSelected;
-  if PageID = PostPage.ID then
-    Result := PostText = '';
 end;
 
 function NextButtonClick(CurPageID: Integer): Boolean;
@@ -641,8 +618,6 @@ begin
     FillInfoPage;
   if CurPageID = TcChangesPage.ID then
     FillTcChanges;
-  if CurPageID = PostPage.ID then
-    PostPage.RichEditViewer.Lines.Text := PostText;
 end;
 
 // ---- Installing the JAWS scripts ----------------------------------------------------
@@ -703,10 +678,6 @@ begin
         BackupPattern(Dest, 'TOTALCMD64.*', Stamp);
         BackupPattern(Dest, 'TOTALCMD64_*', Stamp);
       end;
-      if not FileExists(Dest + '\TOTALCMD64.jkm') then
-        JkmChanged := True
-      else if GetSHA256OfFile(Dest + '\TOTALCMD64.jkm') <> GetSHA256OfFile(ExpandConstant('{app}\jaws\TOTALCMD64.jkm')) then
-        JkmChanged := True;
       CopyFiles(ExpandConstant('{app}\jaws'), Dest);
 
       // Only our lines in the user's .jcf
