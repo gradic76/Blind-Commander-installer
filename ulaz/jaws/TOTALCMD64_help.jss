@@ -86,12 +86,12 @@ TcShowHelp (FormatString (TcMsg ("msgTcHotKeyHelp", msgTcHotKeyHelp),
 EndScript
 
 int function TcOpenManual ()
-; Opens TOTALCMD64.<language>.html from the JAWS user settings folder in the default browser:
+; Opens TOTALCMD64.<language>.html from the scripts' subfolder (TcDataFile) in the default browser:
 ; the chosen language, else English. False when neither file is there.
 var string sFile
-let sFile = GetUserSettingsDirectory () + "\\" + tcLanguageFilePrefix + TcLanguage () + tcManualSuffix
+let sFile = TcDataFile (tcLanguageFilePrefix + TcLanguage () + tcManualSuffix)
 if !FileExists (sFile) then
-	let sFile = GetUserSettingsDirectory () + "\\" + tcLanguageFilePrefix + tcDefaultLanguage + tcManualSuffix
+	let sFile = TcDataFile (tcLanguageFilePrefix + tcDefaultLanguage + tcManualSuffix)
 endIf
 if !FileExists (sFile) then
 	return false

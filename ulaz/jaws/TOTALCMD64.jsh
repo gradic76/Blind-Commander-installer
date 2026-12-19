@@ -45,6 +45,8 @@ const
 	tcLanguageSep = "|",
 	tcDefaultLanguage = "en",
 	tcMessagesSection = "Messages",
+	; subfolder of the JAWS user settings folder for the language files and manuals (2026-12-18)
+	tcDataFolder = "BlindCommander",
 	tcLanguageFilePrefix = "TOTALCMD64.",
 	tcLanguageFileSuffix = ".ini",
 	; the HTML manual beside the language files (toolsmake-manual-html.ps1)
